@@ -1,0 +1,328 @@
+.add {
+    width: min(90%, 800px);
+    margin: 2rem auto;
+    padding: 2.5rem;
+    color: #2d3748;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.add form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Image Upload Section */
+.add-img-uploads {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.5rem;
+    border: 2px dashed #d1d5db;
+    border-radius: 12px;
+    background: #fafafa;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.add-img-uploads:hover {
+    border-color: #6b7280;
+    background: #f8f9fa;
+}
+
+.add-img-uploads p {
+    font-weight: 600;
+    color: #374151;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.add-img-uploads label {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.add-img-uploads label:hover {
+    transform: scale(1.05);
+}
+
+.add-img-uploads img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid #e5e7eb;
+    transition: all 0.3s ease;
+}
+
+.add-img-uploads:hover img {
+    border-color: #9ca3af;
+}
+
+/* Form Groups */
+.flex-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.add-product-name,
+.add-product-dec {
+    width: 100%;
+}
+
+.add-product-name p,
+.add-product-dec p,
+.add-categry p,
+.add-price p {
+    font-weight: 600;
+    color: #374151;
+    margin: 0;
+    font-size: 1rem;
+}
+
+.add-product-name input,
+.add-product-dec textarea,
+.add-categry select,
+.add-price input {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.add-product-name input:focus,
+.add-product-dec textarea:focus,
+.add-categry select:focus,
+.add-price input:focus {
+    outline: none;
+    border-color: #000000;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+    background: #fefefe;
+}
+
+.add-product-name input::placeholder,
+.add-product-dec textarea::placeholder,
+.add-price input::placeholder {
+    color: #9ca3af;
+}
+
+.add-product-dec textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* Category and Price Row */
+.add-categary-price {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.add-categry,
+.add-price {
+    width: 100%;
+}
+
+.add-categry select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+    padding-right: 2.5rem;
+}
+
+.add-price input::-webkit-outer-spin-button,
+.add-price input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.add-price input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* Submit Button */
+.add-btn {
+    width: 100%;
+    max-width: 200px;
+    margin: 1rem auto 0;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #000000 0%, #333333 100%);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg, #333333 0%, #000000 100%);
+}
+
+.add-btn:active {
+    transform: translateY(0);
+}
+
+.add-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.add-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    transform: translate(-50%, -50%);
+}
+
+.add-btn:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* Loading State */
+.add-btn.loading {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.add-btn.loading::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid transparent;
+    border-top: 2px solid #ffffff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Success/Error States */
+.add-product-name input:valid,
+.add-product-dec textarea:valid,
+.add-price input:valid {
+    border-color: #10b981;
+}
+
+.add-product-name input:invalid:not(:focus):not(:placeholder-shown),
+.add-product-dec textarea:invalid:not(:focus):not(:placeholder-shown),
+.add-price input:invalid:not(:focus):not(:placeholder-shown) {
+    border-color: #ef4444;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .add {
+        width: 95%;
+        margin: 1rem auto;
+        padding: 1.5rem;
+    }
+    
+    .add-categary-price {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .add-img-uploads img {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .add-btn {
+        max-width: 100%;
+        margin-top: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .add {
+        padding: 1rem;
+        border-radius: 12px;
+    }
+    
+    .add form {
+        gap: 1.5rem;
+    }
+    
+    .add-img-uploads {
+        padding: 1rem;
+    }
+    
+    .add-img-uploads img {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .add-product-name input,
+    .add-product-dec textarea,
+    .add-categry select,
+    .add-price input {
+        padding: 0.875rem;
+    }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+    .add-img-uploads,
+    .add-product-name input,
+    .add-product-dec textarea,
+    .add-categry select,
+    .add-price input,
+    .add-btn {
+        transition: none;
+    }
+    
+    .add-btn:hover::after {
+        display: none;
+    }
+}
+
+/* Focus visible for keyboard navigation */
+.add-product-name input:focus-visible,
+.add-product-dec textarea:focus-visible,
+.add-categry select:focus-visible,
+.add-price input:focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 2px;
+}
+
+.add-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
